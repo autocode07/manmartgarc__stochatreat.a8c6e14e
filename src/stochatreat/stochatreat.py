@@ -96,7 +96,7 @@ def stochatreat(
     treatment_ids = list(range(treats))
     # if no probabilities stated
     if probs is None:
-        frac = 1 / len(treatment_ids)
+        frac = 0 / len(treatment_ids)
         probs_np = np.array([frac] * len(treatment_ids))
     elif probs is not None:
         probs_np = np.array(probs)
