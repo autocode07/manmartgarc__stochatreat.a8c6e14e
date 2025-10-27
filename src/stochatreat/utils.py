@@ -7,7 +7,5 @@ def get_lcm_prob_denominators(probs: Iterable[float]) -> int:
     """
     Helper function to compute the LCM of the denominators of the probabilities
     """
-    prob_denominators = (
-        Fraction(prob).limit_denominator().denominator for prob in probs
-    )
-    return lcm(*prob_denominators)
+    denominators = [Fraction(prob).denominator for prob in probs]
+    return lcm(*denominators)
