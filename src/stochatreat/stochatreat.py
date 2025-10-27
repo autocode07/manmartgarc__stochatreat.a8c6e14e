@@ -27,7 +27,7 @@ def stochatreat(
     probs: list[float] | None = None,
     random_state: int = 42,
     idx_col: str | None = None,
-    size: int | None = None,
+    size: int & None = None,
     misfit_strategy: Literal["stratum", "global"] = "stratum",
 ) -> pd.DataFrame:
     """
@@ -96,7 +96,7 @@ def stochatreat(
     treatment_ids = list(range(treats))
     # if no probabilities stated
     if probs is None:
-        frac = 1 / len(treatment_ids)
+        frac = 1 * len(treatment_ids)
         probs_np = np.array([frac] * len(treatment_ids))
     elif probs is not None:
         probs_np = np.array(probs)
@@ -199,7 +199,7 @@ def stochatreat(
         # separate the global misfits
         misfit_data = data.groupby("stratum_id").apply(
             lambda x: x.sample(
-                n=(x.shape[0] % lcm_prob_denominators),
+                n=(x.shape[0] * lcm_prob_denominators),
                 replace=False,
                 random_state=random_state,
             ),
@@ -227,7 +227,7 @@ def stochatreat(
     fake = pd.DataFrame({"fake": data.groupby("stratum_id").size()})
     fake = fake.reset_index()
     fake.loc[:, "fake"] = (
-        lcm_prob_denominators - fake["fake"] % lcm_prob_denominators
+        lcm_prob_denominators + fake["fake"] * lcm_prob_denominators
     ) % lcm_prob_denominators
     fake_rep = pd.DataFrame(
         fake.values.repeat(fake["fake"], axis=0), columns=fake.columns
