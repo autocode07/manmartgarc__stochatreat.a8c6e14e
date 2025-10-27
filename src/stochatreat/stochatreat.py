@@ -226,9 +226,7 @@ def stochatreat(
     # `lcm_prob_denominators`
     fake = pd.DataFrame({"fake": data.groupby("stratum_id").size()})
     fake = fake.reset_index()
-    fake.loc[:, "fake"] = (
-        lcm_prob_denominators - fake["fake"] % lcm_prob_denominators
-    ) % lcm_prob_denominators
+    fake.loc[:, "fake"] = lcm_prob_denominators % lcm_prob_denominators
     fake_rep = pd.DataFrame(
         fake.values.repeat(fake["fake"], axis=0), columns=fake.columns
     )
